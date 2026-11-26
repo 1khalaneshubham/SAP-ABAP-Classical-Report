@@ -1,0 +1,60 @@
+*&---------------------------------------------------------------------*
+*& Report ZCLASSICAL_REPORT_SK13
+*&---------------------------------------------------------------------*
+REPORT ZCLASSICAL_REPORT_SK13.
+
+TABLES:LFA1.
+
+TYPES: BEGIN OF STR_LFA1,
+         LIFNR TYPE LFA1-LIFNR,
+         LAND1 TYPE LFA1-LAND1,
+         NAME1 TYPE LFA1-NAME1,
+         ORT01 TYPE LFA1-ORT01,
+         REGIO TYPE LFA1-REGIO,
+         SORTL TYPE LFA1-SORTL,
+         STRAS TYPE LFA1-STRAS,
+         KTOKK TYPE LFA1-KTOKK,
+         TELF1 TYPE LFA1-TELF1,
+       END OF STR_LFA1.
+
+DATA: IT_LFA1 TYPE TABLE OF STR_LFA1,
+      WA_LFA1 TYPE STR_LFA1.
+
+SELECT-OPTIONS:S_LIFNR FOR LFA1-LIFNR,
+               S_NAME FOR LFA1-NAME1.
+
+PARAMETERS:P_LAND1 TYPE LFA1-LAND1,
+           P_KTOKK TYPE LFA1-KTOKK.
+
+START-OF-SELECTION.
+
+  SELECT
+    LIFNR
+    LAND1
+    NAME1
+    ORT01
+    REGIO
+    SORTL
+    STRAS
+    KTOKK
+    TELF1
+    FROM LFA1
+    INTO TABLE IT_LFA1
+    WHERE LIFNR IN S_LIFNR
+      AND NAME1 IN S_NAME
+      AND LAND1 = P_LAND1
+      AND KTOKK = P_KTOKK.
+
+LOOP At IT_LFA1 INTO WA_LFA1.
+  WRITE: / WA_LFA1-LIFNR,
+        WA_LFA1-LAND1,
+        WA_LFA1-NAME1,
+        WA_LFA1-ORT01,
+        WA_LFA1-REGIO,
+        WA_LFA1-SORTL,
+        WA_LFA1-STRAS,
+        WA_LFA1-KTOKK,
+        WA_LFA1-TELF1.
+
+  CLEAR:WA_LFA1.
+  ENDLOOP.
